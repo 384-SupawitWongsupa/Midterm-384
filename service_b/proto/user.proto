@@ -1,0 +1,22 @@
+syntax = "proto3"; // ระบุว่าใช้ syntax แบบ proto3
+
+package user; // ชื่อแพ็กเกจ
+
+// กำหนด Service ชื่อ UserService
+service UserService {
+    // ฟังก์ชัน GetUser รับ UserRequest และคืนค่า UserResponse
+    rpc GetUser(UserRequest) returns (UserResponse);
+}
+
+// โครงสร้างข้อมูล Request (สิ่งที่ส่งไป)
+message UserRequest {
+    int32 id = 1; // รหัสผู้ใช้งาน (ตัวเลขจำนวนเต็ม)
+}
+
+// โครงสร้างข้อมูล Response (สิ่งที่ตอบกลับ)
+message UserResponse {
+    int32 id = 1;      // รหัสผู้ใช้งาน
+    string name = 2;   // ชื่อ
+    string email = 3;  // อีเมล
+    string role = 4;   // บทบาทหน้าที่
+}
